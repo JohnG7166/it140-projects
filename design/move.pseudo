@@ -1,25 +1,103 @@
 # Project One Move-Between-Rooms Pseudocode
-#
-# Graded checkpoint: Module Five Project One
-# Later use: conceptual support for M6; movement design for M7
-#
-# Review the course-provided movement flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
-
 # TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+
+SET current_room = "Enchanted Gates"
+SET movement_command = ""
+SET next_room = ""
+SET game_over = FALSE
+SET inventory_count = 0
+
+# Room connections:
+# Enchanted Gates: East = Mystical Garden, South = Crystal Cave
+# Mystical Garden: East = Royal Library, South = Wizard's Tower
+# Royal Library: East = Potion Chamber, South = Vault
+# Potion Chamber: South = Dark Throne Room
+# Crystal Cave: East = Wizard's Tower
+# Wizard's Tower: East = Vault
+# Vault: East = Dark Throne Room
 
 # TODO 2: Prompt for and receive the player's movement command.
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+WHILE game_over = FALSE
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+    OUTPUT "You are currently in " + current_room
+    OUTPUT "Enter a direction: North, South, East, or West."
+    INPUT movement_command
+
+    SET next_room = ""
+
+# TODO 3: Validate whether the requested movement is possible.
+
+    IF current_room = "Enchanted Gates"
+        IF movement_command = "East"
+            SET next_room = "Mystical Garden"
+        ELSE IF movement_command = "South"
+            SET next_room = "Crystal Cave"
+        END IF
+
+    ELSE IF current_room = "Mystical Garden"
+        IF movement_command = "East"
+            SET next_room = "Royal Library"
+        ELSE IF movement_command = "South"
+            SET next_room = "Wizard's Tower"
+        END IF
+
+    ELSE IF current_room = "Royal Library"
+        IF movement_command = "East"
+            SET next_room = "Potion Chamber"
+        ELSE IF movement_command = "South"
+            SET next_room = "Vault"
+        END IF
+
+    ELSE IF current_room = "Potion Chamber"
+        IF movement_command = "South"
+            SET next_room = "Dark Throne Room"
+        END IF
+
+    ELSE IF current_room = "Crystal Cave"
+        IF movement_command = "East"
+            SET next_room = "Wizard's Tower"
+        END IF
+
+    ELSE IF current_room = "Wizard's Tower"
+        IF movement_command = "East"
+            SET next_room = "Vault"
+        END IF
+
+    ELSE IF current_room = "Vault"
+        IF movement_command = "East"
+            SET next_room = "Dark Throne Room"
+        END IF
+
+    END IF
+
+# TODO 4: Describe what happens when movement is valid.
+
+    IF next_room != ""
+
+        IF next_room = "Dark Throne Room" AND inventory_count < 6
+            OUTPUT "You must collect all six magical items before entering Alaric's room."
+
+        ELSE
+            SET current_room = next_room
+            OUTPUT "You have moved into " + current_room
+        END IF
 
 # TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+    ELSE
+        OUTPUT "You cannot move in that direction. Please try again."
+    END IF
+
+# TODO 6: Continue accepting commands until the required ending occurs.
+
+    IF current_room = "Dark Throne Room"
+        OUTPUT "You have entered Alaric's throne room!"
+        OUTPUT "You have collected all six magical items!"
+        OUTPUT "You have defeated the evil wizard and saved the kingdom!"
+        SET game_over = TRUE
+    END IF
+
+END WHILE
+
+OUTPUT "Thank you for playing The Enchanted Kingdom!"
