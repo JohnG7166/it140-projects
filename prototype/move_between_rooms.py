@@ -12,14 +12,14 @@ rooms = {
 # Set the player's starting room for the simplified prototype.
 current_room = "Great Hall"
 # Main gameplay loop
-while current_room != "exit":
+while True:
     print("\nYou are currently in the", current_room)
 
     command = input("Enter a direction (north, south, east, west) or exit: ").lower()
 
     if command == "exit":
-        current_room = "exit"
         print("Thanks for playing!")
+        break
 
     elif command in rooms[current_room]:
         current_room = rooms[current_room][command]
@@ -28,5 +28,3 @@ while current_room != "exit":
     else:
         print("Invalid direction. You cannot go that way.")
 
-
-# TODO: Run and debug all milestone cases in prototype/README.md.
